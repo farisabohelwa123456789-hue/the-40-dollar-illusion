@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The $40 Illusion</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main id="homepage">
+        <p class="label">AN INTERACTIVE BUSINESS EXPERIMENT</p>
+
+        <h1>THE <span>$40</span><br>ILLUSION.</h1>
+
+        <p class="subtitle">
+            You made a sale.<br>
+            But did you make money?
+        </p>
+
+        <button id="start">Start your business →</button>
+
+        <p class="credit">Created by Faris · Inspired by MANS</p>
+  </main>
+    <section id="chapter1" hidden>
+
+    <p class="label">CHAPTER 01 / YOUR FIRST SALE</p>
+
+    <h2>Cha-ching!</h2>
+
+    <p class="subtitle">
+        Someone just bought your first tote bag.
+    </p>
+
+    <div class="sale-card">
+        <p>NEW ORDER #0001</p>
+        <h3>$39.99</h3>
+        <p>Nizwa Tote Bag × 1</p>
+        <p>Free shipping</p>
+    </div>
+
+    <p class="question">
+        How much remains after production and shipping?
+    </p>
+
+    <div class="options">
+        <button class="guess" data-value="39.99">$39.99</button>
+        <button class="guess" data-value="25">$25.00</button>
+        <button class="guess" data-value="15">$15.00</button>
+        <button class="guess" data-value="4.55">$4.55</button>
+    </div>
+
+    <p id="feedback" aria-live="polite"></p>
+    <button id="continueBtn" hidden>
+    Where did my money go? →
+</button>
+</section>
+<section id="chapter2" hidden>
+
+    <p class="label">
+        CHAPTER 02 / THE DISAPPEARING MONEY
+    </p>
+
+    <h2>Follow the money.</h2>
+
+    <p class="subtitle">
+        Every dollar has somewhere to go.
+    </p>
+
+    <p class="balance-label">YOUR REMAINING BALANCE</p>
+
+    <div id="balance">$39.99</div>
+
+    <div class="money-bar">
+        <div id="moneyFill"></div>
+    </div>
+
+    <p id="percentage">100% remaining</p>
+
+    <div class="expense-receipt">
+
+        <div class="receipt-header">
+            ORDER #0001 — EXPENSES
+        </div>
+
+        <div class="expense-row">
+            <span>Revenue</span>
+            <strong class="income">+$39.99</strong>
+        </div>
+
+        <button class="expense" id="manufacturing">
+            <span>01. Manufacturing</span>
+            <span id="cost1">Reveal →</span>
+        </button>
+
+        <button class="expense" id="shipping" disabled>
+            <span>02. Shipping</span>
+            <span id="cost2">Locked</span>
+        </button>
+
+        <button class="expense" id="advertising" disabled>
+            <span>03. Advertising*</span>
+            <span id="cost3">Locked</span>
+        </button>
+
+        <p class="receipt-note">
+            *A hypothetical advertising expense.
+        </p>
+
+    </div>
+
+    <p id="explanation" aria-live="polite">
+        Click manufacturing to reveal your first expense.
+    </p>
+
+    <div id="realityCheck" hidden>
+
+        <h3>Congratulations.</h3>
+
+        <p>
+            You sold a product.<br>
+            You also lost money.
+        </p>
+
+    <button id="retry">
+    Try again ↻
+</button>
+<button id="rescueBtn">
+    Rescue your business →
+</button>
+        </button>
+
+    </div>
+
+</section>
+<section id="chapter3" hidden>
+
+    <p class="label">
+        CHAPTER 03 / RESCUE YOUR BUSINESS
+    </p>
+
+    <h2>You're in charge.</h2>
+
+    <p class="subtitle">
+        Three decisions. One struggling business.
+    </p>
+
+    <div class="mission">
+
+        <strong>YOUR MISSION</strong>
+
+        <p>
+            Earn at least $5 per order while keeping
+            the customer's total below $45.
+        </p>
+
+    </div>
+
+    <div class="simulator">
+
+        <div class="control">
+
+            <label for="priceSlider">
+                Product price
+            </label>
+
+            <strong id="priceValue">$39.99</strong>
+
+            <input
+                type="range"
+                id="priceSlider"
+                min="2000"
+                max="6000"
+                value="3999"
+                step="1">
+
+        </div>
+
+        <div class="control">
+
+            <label for="shippingSlider">
+                Shipping charged to customer
+            </label>
+
+            <strong id="shippingValue">$0.00</strong>
+
+            <input
+                type="range"
+                id="shippingSlider"
+                min="0"
+                max="1249"
+                value="0"
+                step="1">
+
+        </div>
+
+        <div class="control">
+
+            <label for="adSlider">
+                Advertising cost per sale
+            </label>
+
+            <strong id="adValue">$5.00</strong>
+
+            <input
+                type="range"
+                id="adSlider"
+                min="0"
+                max="1500"
+                value="500"
+                step="1">
+
+        </div>
+
+    </div>
+
+    <div class="dashboard">
+
+        <div class="stat">
+            <p>CUSTOMER PAYS</p>
+            <strong id="customerTotal">$39.99</strong>
+        </div>
+
+        <div class="stat">
+            <p>TOTAL COST</p>
+            <strong id="totalCost">$40.44</strong>
+        </div>
+
+        <div class="stat">
+            <p>YOUR PROFIT</p>
+            <strong id="liveProfit">-$0.45</strong>
+        </div>
+
+    </div>
+
+    <div id="businessStatus" aria-live="polite">
+        You're losing money!
+    </div>
+
+    <p class="simulation-note">
+        Production costs $22.95 and delivery costs $12.49
+        per order. Other fees are excluded.
+    </p>
+
+    <button id="resetSimulator">
+        Reset ↻
+    </button>
+
+    <div id="missionComplete" hidden>
+
+        <h3>Business rescued!</h3>
+
+        <p>
+            You've discovered the relationship between
+            revenue, costs and profit.
+        </p>
+        <button id="pricingBtn">
+    What about customers? →
+</button>
+
+    </div>
+
+</section>
+<section id="chapter4" hidden>
+
+    <p class="label">
+        CHAPTER 04 / THE PRICING PARADOX
+    </p>
+
+    <h2>How much is too much?</h2>
+
+    <p class="subtitle">
+        Higher prices. Fewer customers. More profit?
+    </p>
+
+    <div class="mission">
+        <strong>YOUR MISSION</strong>
+        <p>
+            Find a selling price that generates
+            at least $500 in total profit.
+        </p>
+    </div>
+
+    <div id="marketplace"></div>
+
+    <p class="market-caption">
+        <span id="buyerCount">80</span>
+        out of 100 customers will buy.
+    </p>
+
+    <div class="simulator">
+
+        <div class="control">
+
+            <label for="marketPrice">
+                Your selling price
+            </label>
+
+            <strong id="marketPriceValue">
+                $39.99
+            </strong>
+
+            <input
+                type="range"
+                id="marketPrice"
+                min="3000"
+                max="6500"
+                step="1"
+                value="3999">
+
+        </div>
+
+    </div>
+
+    <div class="dashboard">
+
+        <div class="stat">
+            <p>UNITS SOLD</p>
+            <strong id="unitsSold">80</strong>
+        </div>
+
+        <div class="stat">
+            <p>PROFIT PER SALE</p>
+            <strong id="unitProfit">$4.55</strong>
+        </div>
+
+        <div class="stat">
+            <p>TOTAL PROFIT</p>
+            <strong id="marketProfit">$364.00</strong>
+        </div>
+
+    </div>
+
+    <p id="marketAdvice" aria-live="polite"></p>
+
+    <p class="simulation-note">
+        This fictional market illustrates how prices
+        can influence demand. Advertising and other
+        additional expenses are excluded.
+    </p>
+
+    <button id="resetMarket">
+        Reset marketplace ↻
+    </button>
+
+    <div id="pricingSuccess" hidden>
+
+        <h3>You found the sweet spot!</h3>
+
+        <p>
+            Increasing your price increases the profit
+            on each sale, but it can also reduce demand.
+            Finding the right balance matters.
+        </p>
+<button id="survivalBtn">
+    Start the 30-day challenge →
+</button>
+    </div>
+
+</section>
+<section id="chapter5" hidden>
+
+    <p class="label">
+        CHAPTER 05 / THE FINAL CHALLENGE
+    </p>
+
+    <h2>Survive 30 Days.</h2>
+
+    <p class="subtitle">
+        One brand. One hundred dollars. One month.
+    </p>
+
+    <div class="game-progress">
+
+        <div class="progress-info">
+            <span id="gameDay">DAY 01 / 30</span>
+            <span id="gameRound">ROUND 01 / 06</span>
+        </div>
+
+        <div class="progress-track">
+            <div id="dayProgress"></div>
+        </div>
+
+    </div>
+
+    <div class="game-dashboard">
+
+        <div class="game-stat">
+            <p>CASH BALANCE</p>
+            <strong id="gameCash">$100.00</strong>
+        </div>
+
+        <div class="game-stat">
+            <p>REVENUE</p>
+            <strong id="gameRevenue">$0.00</strong>
+        </div>
+
+        <div class="game-stat">
+            <p>NET PROFIT</p>
+            <strong id="gameProfit">$0.00</strong>
+        </div>
+
+        <div class="game-stat">
+            <p>UNITS SOLD</p>
+            <strong id="gameSales">0</strong>
+        </div>
+
+    </div>
+
+    <div class="scenario-card">
+
+       <p class="scenario-label" id="scenarioLabel"></p>
+            YOUR FIRST DECISION
+        </p>
+
+        <h3 id="scenarioTitle">
+            Launch Day.
+        </h3>
+
+        <p id="scenarioText">
+            Your brand is ready. Your designs are finished.
+            Ten potential customers are waiting.
+            How much will you charge for your tote bag?
+        </p>
+
+        <div id="gameChoices">
+
+            <button class="decision" id="budgetChoice">
+                $39.99 — Affordable
+            </button>
+
+            <button class="decision" id="standardChoice">
+                $44.99 — Balanced
+            </button>
+
+            <button class="decision" id="premiumChoice">
+                $49.99 — Premium
+            </button>
+
+        </div>
+        <div id="marketingChoices" hidden>
+
+    <button class="decision" id="organicChoice">
+        Organic content — $0
+    </button>
+
+    <button class="decision" id="targetedChoice">
+        Targeted advertising — $15
+    </button>
+
+    <button class="decision" id="aggressiveChoice">
+        Aggressive advertising — $40
+    </button>
+
+</div>
+<div id="finalChoices" hidden>
+
+    <div class="contract">
+
+        <p class="contract-header">
+            WHOLESALE PURCHASE REQUEST
+        </p>
+
+        <h3>20 bags. Five days.</h3>
+
+        <p>
+            A boutique is interested in stocking
+            your collection.
+        </p>
+
+        <div class="contract-details">
+
+            <p>Quantity: 20 units</p>
+            <p>Price per unit: $38.00</p>
+            <p>Total contract: $760.00</p>
+            <p>Upfront deposit: 50%</p>
+            <p>Deadline: Day 30</p>
+
+        </div>
+
+        <p class="contract-warning">
+            You must cover the remaining production
+            and delivery costs before receiving
+            the final payment.
+        </p>
+
+    </div>
+
+    <button class="decision" id="fullOrder">
+        Accept all 20 orders
+    </button>
+
+    <button class="decision" id="halfOrder">
+        Negotiate 10 orders
+    </button>
+
+    <button class="decision" id="retailOrder">
+        Decline and continue retail
+    </button>
+
+    <p id="cashWarning" aria-live="polite"></p>
+
+    <p class="simulation-note">
+        Defective products are fully refunded.
+        The boutique pays for accepted units only.
+        Delivery is assumed to be on time.
+    </p>
+
+</div>
+<div id="priceWarChoices" hidden>
+
+    <div class="competitor-card">
+
+        <p class="breaking-news">
+            BREAKING BUSINESS NEWS
+        </p>
+
+        <h3>You've got competition.</h3>
+
+        <p>
+            A rival fashion brand has launched
+            a similar collection at a lower price.
+        </p>
+
+        <div class="price-comparison">
+
+            <div>
+                <small>YOUR PRICE</small>
+                <strong id="yourCurrentPrice">
+                    $44.99
+                </strong>
+            </div>
+
+            <div>
+                <small>COMPETITOR</small>
+                <strong class="rival-price">
+                    $34.99
+                </strong>
+            </div>
+
+        </div>
+
+        <p class="competitor-quote">
+            "Why should I pay more for yours?"
+        </p>
+
+    </div>
+
+    <button class="decision" id="matchPrice">
+        A — Match their $34.99 price
+    </button>
+
+    <button class="decision" id="defendBrand">
+        B — Invest $20 in brand storytelling
+    </button>
+
+    <button class="decision" id="limitedEdition">
+        C — Launch a limited edition for $15
+    </button>
+
+    <p class="simulation-note">
+        A limited edition increases your selling
+        price by $10. Your previous supplier
+        decision still applies.
+    </p>
+
+</div>
+<div id="supplierChoices" hidden>
+
+    <div class="supplier-email">
+
+        <div class="email-header">
+            NEW MESSAGE
+        </div>
+
+        <p>
+            <strong>From:</strong>
+            Production Department
+        </p>
+
+        <p>
+            <strong>Subject:</strong>
+            Important pricing update
+        </p>
+
+        <hr>
+
+        <p>Dear business partner,</p>
+
+        <p>
+            Due to increasing material costs,
+            our production price will increase
+            from $22.95 to $27.95 per unit,
+            effective immediately.
+        </p>
+
+        <p>
+            We appreciate your understanding.
+        </p>
+
+        <p>Production Team</p>
+
+    </div>
+
+    <button class="decision" id="absorbCost">
+        A — Absorb the extra $5
+    </button>
+
+    <button class="decision" id="raisePrice">
+        B — Increase prices by $5
+    </button>
+
+    <button class="decision" id="switchSupplier">
+        C — Switch to a cheaper supplier
+    </button>
+
+    <p class="simulation-note">
+        The cheaper supplier charges $20.95
+        per unit but has a simulated 20% chance
+        of a defective product per order.
+        Defective orders receive a full refund.
+    </p>
+
+</div>
+<div id="influencerChoices" hidden>
+
+    <div class="influencer-profile">
+
+        <div class="profile-avatar">M</div>
+
+        <div class="profile-details">
+            <strong>@mode.daily</strong>
+            <p>31K followers · Fashion & Lifestyle</p>
+        </div>
+
+    </div>
+
+    <div class="dm-bubble">
+        Hey! Love your collection.
+        Would you be interested in a paid collaboration?
+        I can feature your brand for $35!
+    </div>
+
+    <button class="decision" id="acceptInfluencer">
+        Accept the offer — $35
+    </button>
+
+    <button class="decision" id="negotiateInfluencer">
+        Negotiate a story — $15
+    </button>
+
+    <button class="decision" id="declineInfluencer">
+        Decline politely — $0
+    </button>
+
+</div>
+    </div>
+
+    <div id="roundResult" hidden>
+
+        <h3 id="resultTitle"></h3>
+
+        <p id="resultText" aria-live="polite"></p>
+        <button id="nextRoundBtn">
+    Continue to Day 06 →
+</button>
+<button id="influencerBtn" hidden>
+    Continue to Day 11 →
+</button>
+<button id="supplierBtn" hidden>
+    Continue to Day 16 →
+</button>
+<button id="priceWarBtn" hidden>
+    Continue to Day 21 →
+</button>
+<button id="finalRoundBtn" hidden>
+    The Final Gamble →
+</button>
+
+<button id="reportBtn" hidden>
+    Reveal my founder report →
+</button>
+
+    </div>
+
+    <p class="simulation-note">
+        A fictional business simulation.
+        All demand figures are illustrative.
+    </p>
+
+    <button id="restartGame">
+        Restart game ↻
+    </button>
+    
+
+</section>
+<section id="founderReport" hidden>
+
+    <p class="label">
+        THE $40 ILLUSION / FINAL RESULTS
+    </p>
+
+    <h2>30 days later.</h2>
+
+    <p class="subtitle">
+        Every decision brought you here.
+    </p>
+
+    <div class="report-card">
+
+        <p class="report-label">
+            YOUR FOUNDER RATING
+        </p>
+
+        <h3 id="founderRating"></h3>
+
+        <div class="report-row">
+            <span>Starting capital</span>
+            <strong>$100.00</strong>
+        </div>
+
+        <div class="report-row">
+            <span>Closing balance</span>
+            <strong id="reportCash"></strong>
+        </div>
+
+        <div class="report-row">
+            <span>Total revenue</span>
+            <strong id="reportRevenue"></strong>
+        </div>
+
+        <div class="report-row">
+            <span>Total expenses</span>
+            <strong id="reportExpenses"></strong>
+        </div>
+
+        <div class="report-row">
+            <span>Net profit</span>
+            <strong id="reportProfit"></strong>
+        </div>
+
+        <div class="report-row">
+            <span>Profit margin</span>
+            <strong id="reportMargin"></strong>
+        </div>
+
+        <div class="report-row">
+            <span>Products sold</span>
+            <strong id="reportSales"></strong>
+        </div>
+
+        <div class="report-row">
+            <span>Refunds</span>
+            <strong id="reportRefunds"></strong>
+        </div>
+
+        <div class="report-row">
+            <span>Business strategy</span>
+            <strong id="reportStrategy"></strong>
+        </div>
+
+        <p id="founderLesson"></p>
+
+        <p class="report-footer">
+            SIMULATION COMPLETE — DAY 30/30
+        </p>
+
+    </div>
+
+    <button id="storyBtn"></button>
+        Behind the illusion →
+    </button>
+
+    <button id="playAgain">
+        Play again ↻
+    </button>
+
+</section>
+<section id="chapter6" hidden>
+
+    <!-- SCENE 01 — THE REVEAL -->
+
+    <article class="story-scene">
+
+        <p class="story-label">
+            CHAPTER 06 / BEHIND THE ILLUSION
+        </p>
+
+        <h2>
+            What if I told you
+            <em>this was real?</em>
+        </h2>
+
+        <p class="story-text">
+            You've just spent 30 simulated days
+            running a business.
+        </p>
+
+        <p class="story-text">
+            I've spent the last two years
+            trying to build one.
+        </p>
+
+        <p class="scroll-hint">
+            SCROLL TO DISCOVER ↓
+        </p>
+
+    </article>
+
+
+    <!-- SCENE 02 — THE FOUNDER -->
+
+    <article class="story-scene">
+
+        <p class="story-label">
+            01 / THE BEGINNING
+        </p>
+
+        <h2>
+            Hey, I'm
+            <em>Faris.</em>
+        </h2>
+
+        <p class="story-text">
+            A 14-year-old Egyptian entrepreneur,
+            graphic designer and student
+            living in Oman.
+        </p>
+
+        <p class="story-text">
+            Somewhere between studying for my
+            IGCSEs, designing logos and dreaming
+            about building something of my own,
+            I discovered entrepreneurship.
+        </p>
+
+        <p class="story-text">
+            And I fell in love with it.
+        </p>
+
+    </article>
+
+
+    <!-- SCENE 03 — DRIVN -->
+
+    <article class="story-scene">
+
+        <p class="story-label">
+            02 / THE FIRST ATTEMPT
+        </p>
+
+        <h2>DRIVN.</h2>
+
+        <p class="story-text">
+            My first clothing brand.
+            My first serious attempt at building
+            a business.
+        </p>
+
+        <div class="story-number">
+            3 Months.
+        </div>
+
+        <div class="story-number failure">
+            0 Sales.
+        </div>
+
+        <p class="story-text">
+            Eventually, I closed the store.
+        </p>
+
+        <p class="story-text">
+            But I wasn't ready to give up
+            on the dream that started it.
+        </p>
+
+    </article>
+
+
+    <!-- SCENE 04 — MANS -->
+
+    <article class="story-scene">
+
+        <p class="story-label">
+            03 / A NEW BEGINNING
+        </p>
+
+        <div class="mans-arabic" lang="ar" dir="rtl">
+            منس
+        </div>
+
+        <h2 class="mans-title">
+            MANS.
+        </h2>
+
+        <p class="mans-tagline">
+            The Arab World, Archived.
+        </p>
+
+        <p class="story-text">
+            Growing up in Oman, I found inspiration
+            in its architecture, landscapes,
+            traditions and everyday details.
+        </p>
+
+        <p class="story-text">
+            I wanted to turn those details into
+            something people could carry with them.
+        </p>
+
+        <p class="story-text">
+            That's how MANS was born.
+            An independent cultural label
+            reimagining Arab heritage through
+            contemporary fashion.
+        </p>
+
+        <p class="story-label">
+            ARCHIVE—01 / OMAN
+        </p>
+
+    </article>
+
+
+    <!-- SCENE 05 — THE TRUTH -->
+
+    <article class="story-scene">
+
+        <p class="story-label">
+            04 / THE REAL NUMBERS
+        </p>
+
+        <h2>
+            Remember
+            <em>the tote bag?</em>
+        </h2>
+
+        <div class="real-receipt">
+
+            <p>MANS — NIZWA TOTE BAG</p>
+
+            <hr>
+
+            <div>
+                <span>Selling price</span>
+                <strong>$39.99</strong>
+            </div>
+
+            <div>
+                <span>Manufacturing</span>
+                <strong>−$22.95</strong>
+            </div>
+
+            <div>
+                <span>Shipping</span>
+                <strong>−$12.49</strong>
+            </div>
+
+            <hr>
+
+            <div class="real-total">
+                <span>Remaining</span>
+                <strong>$4.55</strong>
+            </div>
+
+            <p class="real-note">
+                Before other business expenses.
+            </p>
+
+        </div>
+
+        <p class="story-text">
+            These were the figures I faced
+            when pricing my own product.
+        </p>
+
+        <p class="story-text">
+            The customers, unexpected events
+            and business outcomes you experienced
+            were simulated.
+        </p>
+
+        <p class="story-text">
+            The inspiration behind them was real.
+        </p>
+
+    </article>
+
+
+    <!-- SCENE 06 — THE ENDING -->
+
+    <article class="story-scene final-scene">
+
+        <p class="story-label">
+            05 / A LETTER TO THE NEXT FOUNDER
+        </p>
+
+        <h2>
+            Start small.
+            <em>Learn everything.</em>
+        </h2>
+
+        <p class="story-text">
+            I built this experience because
+            I wanted other young entrepreneurs
+            to discover these lessons before
+            risking their own money.
+        </p>
+
+        <p class="story-text">
+            I'm still learning too.
+        </p>
+
+        <p class="story-text">
+            And maybe that's the most exciting
+            part of all.
+        </p>
+
+        <p class="signature">
+            — Faris
+        </p>
+
+        <p class="founder-credit">
+            CREATOR OF THE $40 ILLUSION
+            <br>
+            FOUNDER OF MANS
+        </p>
+
+        <div class="story-divider"></div>
+
+        <blockquote>
+            Every business starts with an illusion.
+            <br>
+            <em>Mine started with $40.</em>
+        </blockquote>
+<a href="https://mansarchive.store"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="discover-mans">
+    Discover MANS ↗
+</a>
+        <button id="restartExperience">
+            Experience it again ↻
+        </button>
+
+        <p class="closing-credit">
+            MADE IN OMAN · 2026
+        </p>
+
+    </article>
+
+</section>
+</body>
+
+</html>
